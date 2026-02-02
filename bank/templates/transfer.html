@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Которуу — Демо Банк{% endblock %}
+{% block body_class %}bg-dark-app{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="h2 fw-bold mb-4">💸 Которуу жасоо</h1>
+    <div class="row">
+        <div class="col-lg-5">
+            <div class="card card-bank p-4 mb-4">
+                <p class="text-secondary small mb-1">Жеткиликтүү баланс</p>
+                <h4 class="fw-bold">{{ account.balance }} сом</h4>
+            </div>
+            <div class="card card-bank p-4">
+                <form method="post" class="form-bank">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="to" class="form-label">Кимге (алуучу)</label>
+                        <input type="text" class="form-control" id="to" name="to" placeholder="Аты же эсеп номуру" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="amount" class="form-label">Сумма (сом)</label>
+                        <input type="number" class="form-control" id="amount" name="amount" min="1" max="{{ account.balance }}" placeholder="0" required>
+                    </div>
+                    <button type="submit" class="btn btn-bank w-100">Которууну жөнөтүү</button>
+                </form>
+            </div>
+            <p class="mt-3"><a href="{% url 'dashboard' %}" class="link-pdf">← Панельге кайтуу</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

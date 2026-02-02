@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Биздин Банк - Башкы бет</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background-color: #f0f4f3; color: #333; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+        /* Жогорку жашыл баннер */
+        .hero-section {
+            background: linear-gradient(135deg, #b2dfdb 0%, #e0f2f1 100%);
+            border-radius: 24px;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+        .hero-text h1 { font-size: 2.8rem; color: #004d40; margin: 0 0 15px 0; }
+        .hero-text p { font-size: 1.1rem; color: #00695c; max-width: 400px; line-height: 1.5; }
+
+        /* Бонус картасы */
+        .card-widget {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 20px;
+            width: 280px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        .card-label { font-size: 0.75rem; color: #999; font-weight: bold; letter-spacing: 1px; }
+        .balance-amount { font-size: 2.4rem; color: #2e7d32; margin: 10px 0; font-weight: bold; }
+        .card-number { font-family: 'Courier New', monospace; color: #666; font-size: 1rem; }
+
+        /* Кызматтардын сеткасы (Grid) */
+        .section-title { font-size: 1.6rem; color: #222; margin-bottom: 25px; padding-left: 5px; }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .service-item {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 1px solid transparent;
+        }
+        .service-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+            border-color: #b2dfdb;
+        }
+        .service-item img { width: 56px; height: 56px; margin-bottom: 15px; }
+        .service-item h3 { margin: 10px 0; font-size: 1.25rem; color: #004d40; }
+        .service-item p { font-size: 0.9rem; color: #777; line-height: 1.4; }
+
+        .status-dot { height: 8px; width: 8px; background-color: #4caf50; border-radius: 50%; display: inline-block; margin-right: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero-section">
+        <div class="hero-text">
+            <h1>Пайда сизден!</h1>
+            <p>Брондоодон түшкөн бонустарды топтоңуз жана банктын жеңилдиктерин колдонуңуз.</p>
+            <div style="margin-top: 25px;">
+                <button style="background: #00796b; color: white; border: none; padding: 12px 25px; border-radius: 10px; font-weight: bold; cursor: pointer;">Кирүү</button>
+            </div>
+        </div>
+
+        <div class="card-widget">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <span class="card-label">МЕНИН БОНУСТАРЫМ</span>
+                <img src="https://img.icons8.com/color/48/visa.png" width="35" alt="visa">
+            </div>
+            <div class="balance-amount">{{ account.balance|default:"0.00" }} <span style="font-size: 1.2rem;">Б</span></div>
+            <div class="card-number">{{ account.card_number|default:"**** 8822" }}</div>
+            <div style="margin-top: 15px; font-size: 0.8rem; color: #4caf50;">
+                <span class="status-dot"></span> Система активдүү
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Атайын сунуштар</h2>
+
+    <div class="services-grid">
+        <a href="{% url 'loans_page' %}" class="service-item">
+            <img src="https://img.icons8.com/fluency/48/bank-check.png" alt="loans">
+            <h3>Насыялар</h3>
+            <p>Пайыздык ставкалар жана жеңилдетилген шарттар</p>
+        </a>
+
+        <a href="{% url 'mortgage_page' %}" class="service-item">
+            <img src="https://img.icons8.com/fluency/48/home.png" alt="mortgage">
+            <h3>Ипотека</h3>
+            <p>Жаңы үйлөрдүн баалары жана ипотекалык программалар</p>
+        </a>
+
+        <a href="{% url 'youth_card_page' %}" class="service-item">
+            <img src="https://img.icons8.com/fluency/48/folder-invoices.png" alt="archive">
+            <h3>Төлөмдөр архиви</h3>
+            <p>Топтолгон бонустар жана чектериңиздин тарыхы</p>
+        </a>
+
+        <a href="{% url 'invest_page' %}" class="service-item">
+            <img src="https://img.icons8.com/fluency/48/bullish.png" alt="invest">
+            <h3>Инвестиция</h3>
+            <p>Акчаңызды кантип туура иштетүү боюнча кеңештер</p>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

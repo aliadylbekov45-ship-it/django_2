@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Кирүү — Демо Банк{% endblock %}
+{% block body_class %}bg-dark-app{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card login-card p-4 p-md-5">
+        <div class="text-center mb-4">
+            <span class="fs-1">🏛️</span>
+            <h1 class="h3 fw-bold mt-2">Демо Банк</h1>
+            <p class="text-secondary small">Кирүү үчүн маалыматты киргизиңиз</p>
+        </div>
+        {% if login_error %}
+        <div class="alert alert-danger">{{ login_error }}</div>
+        {% endif %}
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.GET.next }}">
+            <div class="mb-3">
+                <label for="username" class="form-label">Колдонуучу аты</label>
+                <input type="text" class="form-control" id="username" name="username" placeholder="Login" required autofocus>
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label">Сыр сөз</label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-bank w-100">Кирүү</button>
+        </form>
+        <p class="text-center text-secondary small mt-4 mb-0">
+            Каттоо жокпу? Демо үчүн админ панелден колдонуучу түзүңүз (<a href="{% url 'admin:index' %}" class="link-pdf">/admin/</a>).
+        </p>
+    </div>
+</div>
+{% endblock %}

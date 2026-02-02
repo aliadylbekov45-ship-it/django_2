@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Панель — Демо Банк{% endblock %}
+{% block body_class %}bg-dark-app{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="h2 fw-bold mb-4">💳 Панель</h1>
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card card-bank p-4">
+                <p class="text-secondary small mb-1">Баланс</p>
+                <h2 class="fw-bold mb-0">{{ account.balance }} <span class="fs-5 fw-normal text-secondary">сом</span></h2>
+                <hr class="border-secondary my-3">
+                <a href="{% url 'transfer' %}" class="btn btn-bank w-100">Которуу жасоо</a>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="card card-bank p-4">
+                <h5 class="fw-bold mb-3">Соңку которуулар</h5>
+                {% if transactions %}
+                <div class="table-responsive">
+                    <table class="table table-bank">
+                        <thead>
+                            <tr><th>Дата</th><th>Кимге</th><th>Сумма</th><th></th></tr>
+                        </thead>
+                        <tbody>
+                        {% for tx in transactions %}
+                        <tr>
+                            <td>{{ tx.date|date:"d.m.Y H:i" }}</td>
+                            <td>{{ tx.to }}</td>
+                            <td>{{ tx.amount }} сом</td>
+                            <td><a href="{% url 'receipt' tx.id %}" class="btn btn-sm btn-outline-secondary">Чек</a></td>
+                        </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-secondary mb-0">Которуулар жок. <a href="{% url 'transfer' %}" class="link-pdf">Биринчи которууну жасоо</a>.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

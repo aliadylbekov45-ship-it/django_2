@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Чек — Демо Банк{% endblock %}
+{% block body_class %}bg-dark-app{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="h2 fw-bold mb-4">🧾 Төлөм чеги</h1>
+    <div class="receipt-box">
+        <div class="receipt-row">
+            <span class="text-secondary">Кимге</span>
+            <strong>{{ tx.to }}</strong>
+        </div>
+        <div class="receipt-row">
+            <span class="text-secondary">Сумма</span>
+            <strong>{{ tx.amount }} сом</strong>
+        </div>
+        <div class="receipt-row">
+            <span class="text-secondary">Дата</span>
+            <strong>{{ tx.date|date:"d.m.Y H:i" }}</strong>
+        </div>
+        <div class="receipt-row">
+            <span class="text-secondary">Номер</span>
+            <strong>#{{ tx.id }}</strong>
+        </div>
+        <div class="mt-4">
+            <a href="{% url 'receipt_pdf' tx.id %}" class="link-pdf" download>📄 PDF жүктөө</a>
+        </div>
+        <p class="badge-demo">Окуу үчүн гана. Демо чек.</p>
+    </div>
+    <p class="mt-4"><a href="{% url 'dashboard' %}" class="btn btn-bank">Панельге кайтуу</a></p>
+</div>
+{% endblock %}

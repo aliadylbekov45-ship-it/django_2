@@ -1,0 +1,8 @@
+<h2>Ипотекалык үйлөр</h2>
+{% for house in houses %}
+    <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 10px;">
+        <h3>{{ house.title }}</h3>
+        <p>Баасы: <b>{{ house.price }}</b></p>
+        <p>Дареги: {{ house.location }}</p>
+    </div>
+{% endfor %}

@@ -1,0 +1,7 @@
+<h2>Насыялардын ставкасы</h2>
+{% for rate in rates %}
+    <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 5px;">
+        <h3>{{ rate.name }} - {{ rate.rate }}</h3>
+        <p>Мөөнөтү: {{ rate.term }}</p>
+    </div>
+{% endfor %}
